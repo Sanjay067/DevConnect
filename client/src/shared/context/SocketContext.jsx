@@ -24,7 +24,7 @@ export const SocketProvider = ({ children }) => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
     const socketUrl = apiUrl.replace(/\/api\/?$/, "");
 
-    console.log(`[Socket] Connecting to: ${socketUrl}`);
+
     const socketInstance = io(socketUrl, {
       withCredentials: true,
       transports: ["websocket", "polling"],
@@ -41,10 +41,10 @@ export const SocketProvider = ({ children }) => {
 
     socketInstance.on("new-message", (data) => {
       console.log("[Socket Realtime] Received new message:", data.message);
-      
+
       // Invalidate both message conversation queries (peerId is either sender or receiver)
       const peerId = data.message.senderId === user._id ? data.message.receiverId : data.message.senderId;
-      
+
       queryClient.invalidateQueries({ queryKey: ["messages", peerId] });
       queryClient.invalidateQueries({ queryKey: ["conversations"] });
     });
