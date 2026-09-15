@@ -109,9 +109,9 @@ export default function StepInterests({ formData, setFormData }) {
             <div
               key={item.id}
               onClick={() => toggleInterest(item.id)}
-              className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none flex flex-col justify-between ${
+              className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none flex flex-col justify-between active:scale-[0.98] ${
                 isSelected
-                  ? "bg-emerald-500/10 border-emerald-500/60 shadow-[0_0_16px_rgba(16,185,129,0.12)] -translate-y-0.5"
+                  ? "bg-emerald-500/10 border-emerald-500/50 shadow-sm -translate-y-0.5"
                   : "bg-zinc-950/40 border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/50"
               }`}
             >
@@ -119,7 +119,7 @@ export default function StepInterests({ formData, setFormData }) {
                 <div
                   className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm border ${
                     isSelected
-                      ? "bg-emerald-500 text-black border-emerald-400"
+                      ? "bg-emerald-500 text-white border-emerald-400/40 font-bold shadow-sm"
                       : "bg-zinc-900 text-zinc-400 border-zinc-800"
                   }`}
                 >
@@ -128,7 +128,7 @@ export default function StepInterests({ formData, setFormData }) {
                 <div
                   className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${
                     isSelected
-                      ? "bg-emerald-500 border-emerald-400 text-black"
+                      ? "bg-emerald-500 border-emerald-400/40 text-white font-bold"
                       : "border-zinc-700 bg-zinc-900"
                   }`}
                 >
@@ -171,9 +171,9 @@ export default function StepInterests({ formData, setFormData }) {
               openForCollabs: !prev.openForCollabs,
             }))
           }
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 ${
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 active:scale-95 ${
             formData.openForCollabs
-              ? "bg-emerald-500 text-black border-emerald-400"
+              ? "bg-emerald-500 text-white border-emerald-400/40 shadow-sm"
               : "bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-zinc-200"
           }`}
         >

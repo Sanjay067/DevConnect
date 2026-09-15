@@ -94,7 +94,7 @@ export default function ProfileHeader({
               <button
                 type="button"
                 onClick={onEditClick}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-all flex items-center gap-1.5 border border-zinc-700/50 shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-all flex items-center gap-1.5 border border-zinc-700/60 shadow-sm cursor-pointer active:scale-[0.98]"
               >
                 <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                 <span className="hidden sm:inline">Edit Profile</span>
@@ -106,12 +106,12 @@ export default function ProfileHeader({
                   type="button"
                   onClick={onToggleFollow}
                   disabled={isFollowPending}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-60 ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-60 active:scale-[0.98] ${
                     followStatus === "following" 
-                      ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border border-zinc-700/50"
+                      ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border border-zinc-700/60 font-semibold"
                       : followStatus === "follow_back"
-                      ? "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.25)]"
-                      : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                      ? "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
+                      : "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
                   }`}
                 >
                   {isFollowPending ? (

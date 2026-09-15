@@ -27,7 +27,7 @@ function TypingHeader({ text }) {
   }, [text]);
 
   return (
-    <span className="font-mono text-[#00ff66] drop-shadow-[0_0_8px_rgba(0,255,102,0.4)]">
+    <span className="font-mono text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]">
       {displayText}
       <span className="animate-pulse font-bold ml-0.5">_</span>
     </span>
@@ -199,7 +199,7 @@ function AuthForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-white border border-emerald-400/30 transition-all hover:bg-emerald-600 shadow-sm hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]"
             >
               {isLoading ? (
                 <>

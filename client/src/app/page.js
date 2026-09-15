@@ -41,14 +41,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] selection:bg-[#00ff66] selection:text-black">
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5] selection:bg-emerald-500 selection:text-zinc-950">
       {/* Navigation */}
       <LandingNav />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-32 overflow-hidden">
         {/* Glow backdrop */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00ff66]/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -56,7 +56,7 @@ export default function Home() {
             <div className="lg:col-span-6 space-y-6 text-left">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
                 Showcase Your Projects<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff66] via-[#33ff85] to-cyan-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-cyan-400">
                   Get Rated by Peers
                 </span> <br />
                 Build Your Profile
@@ -101,7 +101,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => router.push("/auth?mode=signup")}
-                  className="px-7 py-3.5 rounded-xl font-bold text-black bg-[#00ff66] hover:bg-[#00cc52] shadow-[0_0_30px_rgba(0,255,102,0.35)] hover:shadow-[0_0_40px_rgba(0,255,102,0.5)] transition-all flex items-center gap-2 text-sm sm:text-base cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl font-semibold text-white bg-emerald-500 hover:bg-emerald-600 border border-emerald-400/30 shadow-sm hover:shadow-md transition-all flex items-center gap-2 text-sm sm:text-base cursor-pointer active:scale-[0.98]"
                 >
                   <span>Start building in public</span>
                   <i className="fa-solid fa-arrow-right text-xs"></i>
@@ -123,7 +123,7 @@ export default function Home() {
         reverse={false}
         badgeText="MARKDOWN EDITOR"
         badgeIcon="fa-solid fa-code"
-        badgeColor="text-[#00ff66]"
+        badgeColor="text-emerald-400"
         title="Document what you built, open for discussions"
         subtitle="Write clear technical breakdowns of your projects using a built-in markdown editor."
         bullets={[
@@ -192,9 +192,9 @@ export default function Home() {
       <section className="py-20 sm:py-28 relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-b from-[#18181b] to-[#121214] border border-[#27272a] shadow-2xl relative">
-            <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-[#00ff66]/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <span className="inline-block px-3 py-1 rounded-full bg-[#00ff66]/10 text-[#00ff66] text-xs font-mono mb-4 border border-[#00ff66]/30">
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-4 border border-emerald-500/20">
               JOIN THE DEVELOPER COMMUNITY
             </span>
 
@@ -209,7 +209,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => router.push("/auth?mode=signup")}
-                className="px-8 py-4 rounded-xl font-bold text-black bg-[#00ff66] hover:bg-[#00cc52] shadow-[0_0_30px_rgba(0,255,102,0.4)] hover:shadow-[0_0_40px_rgba(0,255,102,0.6)] transition-all flex items-center gap-2 text-base cursor-pointer"
+                className="px-6 py-3.5 rounded-xl font-semibold text-white bg-emerald-500 hover:bg-emerald-600 border border-emerald-400/30 shadow-sm hover:shadow-md transition-all flex items-center gap-2 text-sm sm:text-base cursor-pointer active:scale-[0.98]"
               >
                 <span>Create Your Profile</span>
                 <i className="fa-solid fa-arrow-right text-xs"></i>
@@ -269,7 +269,7 @@ export default function Home() {
                 <li>
                   <button
                     onClick={() => router.push("/auth?mode=signup")}
-                    className="text-[#00ff66] hover:underline font-semibold cursor-pointer"
+                    className="text-emerald-400 hover:underline font-semibold cursor-pointer"
                   >
                     Create Account
                   </button>

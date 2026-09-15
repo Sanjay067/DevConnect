@@ -47,7 +47,7 @@ export default function MyPostsPage() {
                     </div>
                     <Link
                         href="/posts/create"
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold transition-all shadow-lg shadow-emerald-500/10 cursor-pointer"
+                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400/30 text-xs font-semibold transition-all shadow-sm hover:shadow-md active:scale-[0.98] cursor-pointer"
                     >
                         <i className="fa-solid fa-plus text-xs"></i>
                         New Project

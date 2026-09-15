@@ -25,7 +25,7 @@ export default function NoConversationSelected() {
       <button
         type="button"
         onClick={() => router.push("/network")}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-emerald-500/20 cursor-pointer"
+        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400/30 text-xs font-semibold transition-all shadow-sm hover:shadow-md active:scale-[0.98] cursor-pointer"
       >
         <i className="fa-solid fa-users text-xs"></i>
         Discover Developers

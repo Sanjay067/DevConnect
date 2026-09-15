@@ -69,8 +69,8 @@ export default function DeveloperCard({ profile, followStatus = "not_following",
 
         {isNewbie ? (
           <div className="flex flex-col items-center justify-center py-4 px-2 border border-zinc-850 rounded-xl bg-zinc-950/40 text-center my-2 select-none min-h-[90px]">
-            <i className="fa-solid fa-seedling text-[#00ff66] text-base mb-1 animate-bounce" style={{ animationDuration: '3s' }} aria-hidden="true"></i>
-            <span className="text-[9px] font-extrabold text-[#00ff66]/90 uppercase tracking-widest">Fresh Talent</span>
+            <i className="fa-solid fa-seedling text-emerald-400 text-base mb-1 animate-bounce" style={{ animationDuration: '3s' }} aria-hidden="true"></i>
+            <span className="text-[9px] font-extrabold text-emerald-400/90 uppercase tracking-widest">Fresh Talent</span>
             <p className="text-[9px] text-zinc-500 mt-1 max-w-[180px]">
               New developer ready to collaborate on dev.connect.
             </p>
@@ -115,11 +115,11 @@ export default function DeveloperCard({ profile, followStatus = "not_following",
               type="button"
               disabled={isPending}
               onClick={() => onToggleFollow(profile._id)}
-              className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer ${followStatus === "following"
-                  ? "border border-zinc-750 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+              className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer active:scale-[0.98] ${followStatus === "following"
+                  ? "border border-zinc-700 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                   : followStatus === "follow_back"
-                    ? "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                    : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
+                    ? "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
+                    : "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
                 }`}
             >
               {isPending ? (

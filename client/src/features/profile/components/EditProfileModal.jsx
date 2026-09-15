@@ -364,7 +364,7 @@ export default function EditProfileModal({ isOpen, onClose, initialData, userId 
                     <button
                         onClick={() => saveProfileMutation.mutate()}
                         disabled={saveProfileMutation.isPending}
-                        className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold rounded-xl px-6 py-2 text-xs transition-all disabled:opacity-50 shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                        className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold border border-emerald-400/30 rounded-xl px-5 py-2 text-xs transition-all disabled:opacity-50 shadow-sm active:scale-[0.98]"
                     >
                         {saveProfileMutation.isPending ? "Saving..." : "Save Changes"}
                     </button>

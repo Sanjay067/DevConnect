@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-emerald-400: #33ff85;
-  --color-emerald-500: #00ff66;
-  --color-emerald-600: #00cc52;
-  --color-emerald-950: #003314;
+  --color-emerald-400: #3fb950;
+  --color-emerald-500: #238636;
+  --color-emerald-600: #2ea043;
+  --color-emerald-700: #1f6f2d;
+  --color-emerald-950: #0d2812;
 }
 
 :root {
@@ -20,99 +21,17 @@
   /* Zinc 400 */
   --border: #27272a;
   /* Zinc 800 */
-  --accent: #00ff66;
-  /* Neon Green */
-  --accent-hover: #00cc52;
-  /* Neon Green Hover */
-  --accent-soft: #003314;
-  /* Neon Green Soft Background */
+  --accent: #238636;
+  /* GitHub Primary Green */
+  --accent-hover: #2ea043;
+  /* GitHub Green Hover */
+  --accent-soft: rgba(35, 134, 54, 0.15);
+  /* GitHub Green Soft */
 }
 
-/* Force dark theme overrides on standard Tailwind colors */
 body {
-  background-color: var(--bg) !important;
-  color: var(--text) !important;
-}
-
-.bg-white,
-.bg-orange-50 {
-  background-color: var(--surface) !important;
-}
-
-.bg-gray-50 {
-  background-color: var(--bg) !important;
-}
-
-.bg-gray-100,
-.bg-gray-50\/50,
-.bg-surface-soft {
-  background-color: var(--surface-soft) !important;
-}
-
-.bg-blue-50,
-.bg-sky-50 {
-  background-color: var(--accent-soft) !important;
-}
-
-.bg-blue-500,
-.bg-blue-600,
-.bg-sky-500,
-.bg-sky-600,
-.bg-black {
-  background-color: var(--accent) !important;
-  color: #ffffff !important;
-}
-
-.bg-blue-500:hover,
-.bg-blue-600:hover,
-.bg-sky-500:hover,
-.bg-sky-600:hover,
-.bg-black:hover {
-  background-color: var(--accent-hover) !important;
-}
-
-.text-gray-900,
-.text-black {
-  color: var(--text) !important;
-}
-
-.text-gray-850,
-.text-gray-800,
-.text-gray-700,
-.text-gray-600,
-.text-gray-500 {
-  color: var(--text-muted) !important;
-}
-
-.text-blue-500,
-.text-blue-600,
-.text-sky-500,
-.text-sky-600,
-.text-blue-400 {
-  color: var(--accent) !important;
-}
-
-.text-blue-500:hover,
-.text-blue-600:hover,
-.text-sky-500:hover,
-.text-sky-600:hover {
-  color: var(--accent-hover) !important;
-}
-
-.border-gray-100,
-.border-gray-200,
-.border-gray-300 {
-  border-color: var(--border) !important;
-}
-
-.focus\:border-sky-500:focus,
-.focus\:border-blue-500:focus {
-  border-color: var(--accent) !important;
-}
-
-.focus\:ring-sky-100:focus,
-.focus\:ring-blue-100:focus {
-  --tw-ring-color: rgba(16, 185, 129, 0.2) !important;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 

@@ -189,7 +189,7 @@ export default function OnboardingFlow() {
           className="max-w-md w-full p-8 rounded-3xl border border-zinc-800 text-center space-y-6 animate-in zoom-in-95 duration-300"
           style={{
             background: "var(--surface)",
-            boxShadow: "0 0 40px rgba(0, 255, 102, 0.1), 0 20px 40px rgba(0,0,0,0.8)",
+            boxShadow: "0 0 40px rgba(16, 185, 129, 0.08), 0 20px 40px rgba(0,0,0,0.8)",
           }}
         >
           <div className="w-20 h-20 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-3xl text-emerald-400">
@@ -209,7 +209,7 @@ export default function OnboardingFlow() {
             <button
               type="button"
               onClick={() => router.push("/feed")}
-              className="w-full py-3.5 rounded-xl font-bold text-black bg-[#00ff66] hover:bg-[#00cc52] shadow-[0_0_24px_rgba(0,255,102,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl font-semibold text-white bg-emerald-500 hover:bg-emerald-600 border border-emerald-400/30 shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
             >
               <span>Explore Discover Feed</span>
               <i className="fa-solid fa-arrow-right text-xs"></i>
@@ -219,7 +219,7 @@ export default function OnboardingFlow() {
               <button
                 type="button"
                 onClick={() => router.push(`/profile/${currentUser._id}`)}
-                className="w-full py-3 rounded-xl font-semibold text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 transition-all cursor-pointer text-xs"
+                className="w-full py-2.5 rounded-xl font-semibold text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 transition-all cursor-pointer text-xs active:scale-[0.98]"
               >
                 View My Profile
               </button>
@@ -330,7 +330,7 @@ export default function OnboardingFlow() {
                 type="button"
                 onClick={handleBack}
                 disabled={saveMutation.isPending}
-                className="px-5 py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-300 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl border border-zinc-700/80 bg-zinc-900/90 hover:bg-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 active:scale-[0.98]"
               >
                 <i className="fa-solid fa-arrow-left text-[10px]"></i>
                 Back
@@ -343,7 +343,7 @@ export default function OnboardingFlow() {
               type="button"
               onClick={handleNext}
               disabled={saveMutation.isPending}
-              className="px-7 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] cursor-pointer flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold border border-emerald-400/30 transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center gap-2 disabled:opacity-50 active:scale-[0.98]"
             >
               {saveMutation.isPending ? (
                 <>
