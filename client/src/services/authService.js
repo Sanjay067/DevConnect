@@ -8,3 +8,6 @@ export const getCsrfToken = () => apiClient.get("/auth/csrf-token");
 
 //instant auth check
 export const getMyProfile = () => apiClient.get("/users/profiles/me");
+
+export const forgotPassword = (data) => apiClient.post("/auth/forgot-password", data);
+export const resetPassword = (data) => apiClient.post("/auth/reset-password", data);

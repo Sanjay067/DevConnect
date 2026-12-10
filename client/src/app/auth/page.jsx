@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { checkAuth } from "@/store/authSlice";
@@ -51,6 +52,7 @@ function AuthForm() {
       setIsLogin(true);
     }
   }, [mode]);
+  const [clientError, setClientError] = useState("");
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -61,6 +63,7 @@ function AuthForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (clientError) setClientError("");
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -77,7 +80,13 @@ function AuthForm() {
         }
       );
     } else {
-      registerMutation.mutate(form, {
+      if (form.password !== form.confirmPassword) {
+        setClientError("Passwords do not match");
+        return;
+      }
+      setClientError("");
+      const { confirmPassword, ...signupPayload } = form;
+      registerMutation.mutate(signupPayload, {
         onSuccess: () => {
           document.cookie = "is_authenticated=true; path=/; max-age=3600; SameSite=Lax";
           window.location.href = "/onboarding";
@@ -88,6 +97,7 @@ function AuthForm() {
 
   const switchMode = () => {
     setIsLogin((prev) => !prev);
+    setClientError("");
     loginMutation.reset();
     registerMutation.reset();
     setForm({ email: "", password: "", username: "", name: "", confirmPassword: "" });
@@ -95,7 +105,7 @@ function AuthForm() {
 
   const isLoading = loginMutation.isPending || registerMutation.isPending;
   const error = loginMutation.error || registerMutation.error;
-  const errorMessage = error?.response?.data?.message || error?.message;
+  const errorMessage = clientError || error?.response?.data?.message || error?.message;
 
   return (
     <div
@@ -130,6 +140,14 @@ function AuthForm() {
                 : "Join thousands of developers building together"}
             </p>
           </div>
+
+          {/* Success Banner */}
+          {searchParams.get("reset") === "success" && (
+            <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-400">
+              <i className="fa-solid fa-circle-check shrink-0"></i>
+              Password updated successfully! You can now sign in with your new password.
+            </div>
+          )}
 
           {/* Error */}
           {errorMessage && (
@@ -182,6 +200,17 @@ function AuthForm() {
               onChange={handleChange}
               required
             />
+
+            {isLogin && (
+              <div className="flex justify-end -mt-2">
+                <Link
+                  href="/auth/forgot-password"
+                  className="text-xs text-zinc-400 hover:text-emerald-400 transition-colors"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
 
             {!isLogin && (
               <InputField

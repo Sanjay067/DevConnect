@@ -14,3 +14,13 @@ export const logout = async () => {
   const res = await authService.logout();
   return res.data;
 };
+
+export const forgotPassword = async (data) => {
+  const res = await authService.forgotPassword(data);
+  return res.data;
+};
+
+export const resetPassword = async (data) => {
+  const res = await authService.resetPassword(data);
+  return res.data;
+};

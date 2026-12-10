@@ -7,6 +7,8 @@ const EXEMPT_PATHS = new Set([
   "/api/auth/signup",
   "/api/auth/refresh-token",
   "/api/auth/csrf-token",
+  "/api/auth/forgot-password",
+  "/api/auth/reset-password",
 ]);
 
 export const issueCsrfToken = (req, res) => {

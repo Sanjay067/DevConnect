@@ -31,6 +31,15 @@ const userSchema = mongoose.Schema(
       type: String,
       default: "",
     },
+    resetPasswordToken: {
+      type: String,
+      default: null,
+      index: true,
+    },
+    resetPasswordExpires: {
+      type: Date,
+      default: null,
+    },
     skills: [{ type: String, trim: true }],
     interests: [{ type: String, trim: true }],
   },
