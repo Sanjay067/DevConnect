@@ -16,38 +16,92 @@ import { isPostAuthor } from "../../middlewares/isPostAuthor.middleware.js";
 import commentRoutes from "../comment/comments.routes.js";
 import { uploadPostMedia, uploadTempMedia } from "../../config/cloudinary.js";
 import { uploadLimiter, ratingLimiter } from "../../middlewares/rateLimits.js";
+import { validate } from "../../middlewares/validate.middleware.js";
+import {
+  createPostSchema,
+  editPostSchema,
+  postIdParamSchema,
+  userPostsParamSchema,
+} from "./post.validation.js";
+import {
+  ratePostBodySchema,
+  ratePostParamSchema,
+} from "../rating/rating.validation.js";
 
 const router = Router();
 
-router.post("/upload-asset", verifyAccessToken, uploadLimiter, uploadTempMedia.single("file"), (req, res) => {
-  if (!req.file) return res.status(400).json({ message: "No file uploaded" });
-  return res.status(200).json({ url: req.file.path, publicId: req.file.filename });
-});
+router.post(
+  "/upload-asset",
+  verifyAccessToken,
+  uploadLimiter,
+  uploadTempMedia.single("file"),
+  (req, res) => {
+    if (!req.file) return res.status(400).json({ message: "No file uploaded" });
+    return res.status(200).json({ url: req.file.path, publicId: req.file.filename });
+  }
+);
 
-router.get("/user/:userId", verifyAccessToken, getPublicUserPosts);
+router.get(
+  "/user/:userId",
+  verifyAccessToken,
+  validate(userPostsParamSchema, "params"),
+  getPublicUserPosts
+);
 
 router
   .route("/")
   .get(verifyAccessToken, getAllUserPosts)
-  .post(verifyAccessToken, uploadLimiter, uploadPostMedia.array("media", 5), createPost);
+  .post(
+    verifyAccessToken,
+    uploadLimiter,
+    uploadPostMedia.array("media", 5),
+    validate(createPostSchema, "body"),
+    createPost
+  );
 
 router
   .route("/:postId")
-  .get(verifyAccessToken, getPostById)
-  .patch(verifyAccessToken, isPostAuthor, uploadLimiter, uploadPostMedia.array("media", 5), editPost)
-  .delete(verifyAccessToken, isPostAuthor, deletePost);
+  .get(verifyAccessToken, validate(postIdParamSchema, "params"), getPostById)
+  .patch(
+    verifyAccessToken,
+    validate(postIdParamSchema, "params"),
+    isPostAuthor,
+    uploadLimiter,
+    uploadPostMedia.array("media", 5),
+    validate(editPostSchema, "body"),
+    editPost
+  )
+  .delete(
+    verifyAccessToken,
+    validate(postIdParamSchema, "params"),
+    isPostAuthor,
+    deletePost
+  );
 
 // Like/unlike a post
 router
   .route("/:postId/like")
-  .get(verifyAccessToken, getPostLikes)
-  .post(verifyAccessToken, toggleLikePost);
+  .get(verifyAccessToken, validate(postIdParamSchema, "params"), getPostLikes)
+  .post(verifyAccessToken, validate(postIdParamSchema, "params"), toggleLikePost);
 
 // Rate a post (1–10)
-router.patch("/:postId/rate", verifyAccessToken, ratingLimiter, ratePost);
+router.patch(
+  "/:postId/rate",
+  verifyAccessToken,
+  ratingLimiter,
+  validate(ratePostParamSchema, "params"),
+  validate(ratePostBodySchema, "body"),
+  ratePost
+);
 
 // Feature/unfeature (author only)
-router.patch("/:postId/feature", verifyAccessToken, isPostAuthor, toggleFeaturePost);
+router.patch(
+  "/:postId/feature",
+  verifyAccessToken,
+  validate(postIdParamSchema, "params"),
+  isPostAuthor,
+  toggleFeaturePost
+);
 
 // Mount comment routes under /:postId/comments
 router.use("/:postId/comments", commentRoutes);

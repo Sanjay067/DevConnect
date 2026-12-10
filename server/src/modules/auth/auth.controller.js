@@ -54,7 +54,7 @@ export const signupHandler = asyncHandler(async (req, res) => {
       .json({ message: "User with this username already exists" });
   }
 
-  if (password !== confirmPassword) {
+  if (confirmPassword !== undefined && password !== confirmPassword) {
     return res.status(400).json({ message: "Passwords do not match" });
   }
 
