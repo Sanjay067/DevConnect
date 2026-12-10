@@ -55,7 +55,7 @@ export function HeroShowcaseMockup({ imageSrc }) {
   return (
     <div className="relative w-full">
       {/* Glow highlight */}
-      <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
       <PostCard post={DEMO_POST} showMenu={false} />
     </div>
   );
@@ -103,14 +103,14 @@ export function EditorShowcaseMockup({ imageSrc }) {
         </div>
 
         {/* Autocomplete Popup Simulation */}
-        <div className="p-3 rounded-xl bg-[#27272a] border border-[#00ff66]/40 shadow-xl max-w-xs space-y-1.5">
+        <div className="p-3 rounded-xl bg-[#27272a] border border-emerald-500/40 shadow-xl max-w-xs space-y-1.5">
           <div className="text-[11px] text-zinc-400 font-sans flex items-center justify-between">
             <span>Tag Technology Stack</span>
-            <span className="text-[10px] text-[#00ff66]">@query</span>
+            <span className="text-[10px] text-emerald-400">@query</span>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center gap-2 p-1.5 rounded bg-[#00ff66]/20 text-white text-xs border border-[#00ff66]/40">
-              <i className="fa-brands fa-react text-[#00ff66]"></i>
+            <div className="flex items-center gap-2 p-1.5 rounded bg-emerald-500/20 text-white text-xs border border-emerald-500/40">
+              <i className="fa-brands fa-react text-emerald-400"></i>
               <span className="font-semibold">React.js</span>
             </div>
             <div className="flex items-center gap-2 p-1.5 rounded hover:bg-[#18181b] text-zinc-300 text-xs">
@@ -215,7 +215,7 @@ export function RatingShowcaseMockup({ imageSrc }) {
       <div className="p-4 sm:p-5 rounded-xl bg-[#0e0e11] border border-[#27272a] space-y-3">
         <div className="flex items-center justify-between text-xs">
           <span className="text-zinc-400 font-medium flex items-center gap-1.5">
-            <i className="fa-solid fa-hand-pointer text-[#00ff66]"></i>
+            <i className="fa-solid fa-hand-pointer text-emerald-400"></i>
             Test rating this project:
           </span>
           <span className="font-mono text-sm font-bold text-yellow-400 transition-colors">
@@ -236,7 +236,7 @@ export function RatingShowcaseMockup({ imageSrc }) {
                 onMouseLeave={() => setHoveredScore(null)}
                 onClick={() => handleSelectScore(score)}
                 className={`h-9 sm:h-10 rounded-lg font-mono text-xs font-bold transition-all flex items-center justify-center border cursor-pointer ${isFilled
-                    ? "bg-yellow-400/20 border-yellow-400/80 text-yellow-300 shadow-[0_0_12px_rgba(250,204,21,0.25)]"
+                    ? "bg-yellow-400/20 border-yellow-400/80 text-yellow-300 shadow-sm"
                     : "bg-[#18181b] border-[#27272a] text-zinc-500 hover:border-zinc-600 hover:text-zinc-300"
                   } ${isSelected ? "ring-2 ring-yellow-400 ring-offset-2 ring-offset-[#0e0e11]" : ""}`}
               >
@@ -250,7 +250,7 @@ export function RatingShowcaseMockup({ imageSrc }) {
       {/* Rating Details Footer */}
       <div className="pt-2 border-t border-[#27272a]/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-400">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Click any star above to see the aggregate average recalculate live.</span>
         </div>
       </div>
@@ -292,14 +292,14 @@ export function ProfileShowcaseMockup({ imageSrc }) {
       {/* Profile Header */}
       <div className="px-6 pb-6 pt-0 relative">
         <div className="flex justify-between items-end -mt-10 mb-4">
-          <div className="w-20 h-20 rounded-2xl bg-[#09090b] border-4 border-[#18181b] overflow-hidden flex items-center justify-center font-bold text-xl text-[#00ff66] shadow-xl">
+          <div className="w-20 h-20 rounded-2xl bg-[#09090b] border-4 border-[#18181b] overflow-hidden flex items-center justify-center font-bold text-xl text-emerald-400 shadow-xl">
             SK
           </div>
           <div className="flex gap-2">
             <span className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#27272a] text-white border border-[#3f3f46]">
               342 Followers
             </span>
-            <span className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#00ff66]/20 text-[#00ff66] border border-[#00ff66]/30">
+            <span className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
               ★ 1,280 Pts
             </span>
           </div>
@@ -318,15 +318,15 @@ export function ProfileShowcaseMockup({ imageSrc }) {
           </span>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-[#00ff66]/40 transition-colors">
+            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-emerald-500/40 transition-colors">
               <span className="text-xs font-semibold text-white truncate block">AutoK8s Mesh</span>
               <span className="text-[10px] text-zinc-400">★ 9.6 • Rust/Go</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-[#00ff66]/40 transition-colors">
+            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-emerald-500/40 transition-colors">
               <span className="text-xs font-semibold text-white truncate block">VectorQuery DB</span>
               <span className="text-[10px] text-zinc-400">★ 9.4 • C++</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-[#00ff66]/40 transition-colors">
+            <div className="p-2.5 rounded-xl bg-[#09090b] border border-[#27272a] hover:border-emerald-500/40 transition-colors">
               <span className="text-xs font-semibold text-white truncate block">DevMetrics</span>
               <span className="text-[10px] text-zinc-400">★ 9.1 • Next.js</span>
             </div>

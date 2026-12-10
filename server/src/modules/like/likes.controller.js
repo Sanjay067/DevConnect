@@ -8,10 +8,6 @@ import { updatePostScoreAsync } from "../post/score.worker.js";
 export const getPostLikes = asyncHandler(async (req, res) => {
   const postId = req.params.postId;
 
-  if (!mongoose.Types.ObjectId.isValid(postId)) {
-    return res.status(400).json({ message: "Invalid Post ID" });
-  }
-
   const page = Math.max(1, Number(req.query.page || 1));
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
   const skip = (page - 1) * limit;
@@ -40,9 +36,6 @@ export const getPostLikes = asyncHandler(async (req, res) => {
 export const toggleLikePost = asyncHandler(async (req, res) => {
   const userId = req.user._id;
   const postId = req.params.postId;
-  if (!mongoose.Types.ObjectId.isValid(postId)) {
-    return res.status(400).json({ message: "Invalid Post ID" });
-  }
 
   const session = await mongoose.startSession();
 
@@ -114,10 +107,6 @@ export const toggleLikePost = asyncHandler(async (req, res) => {
 export const toggleLikeComment = asyncHandler(async (req, res) => {
   const userId = req.user._id;
   const commentId = req.params.commentId;
-
-  if (!mongoose.Types.ObjectId.isValid(commentId)) {
-    return res.status(400).json({ message: "Invalid Comment ID" });
-  }
 
   const session = await mongoose.startSession();
 

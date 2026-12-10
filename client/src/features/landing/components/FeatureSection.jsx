@@ -6,7 +6,7 @@ export default function FeatureSection({
   id,
   badgeText,
   badgeIcon,
-  badgeColor = "text-[#00ff66]",
+  badgeColor = "text-emerald-400",
   title,
   subtitle,
   bullets = [],
@@ -18,7 +18,7 @@ export default function FeatureSection({
       {/* Background radial highlight */}
       <div
         className={`absolute top-1/2 ${reverse ? "-left-40" : "-right-40"
-          } -translate-y-1/2 w-96 h-96 bg-[#00ff66]/5 rounded-full blur-3xl pointer-events-none`}
+          } -translate-y-1/2 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none`}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,7 +56,7 @@ export default function FeatureSection({
               <ul className="space-y-3 pt-2">
                 {bullets.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
-                    <span className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-md bg-[#00ff66]/10 border border-[#00ff66]/30 flex items-center justify-center text-[#00ff66]">
+                    <span className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-md bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                       <i className="fa-solid fa-check text-[10px]"></i>
                     </span>
                     <span>{bullet}</span>

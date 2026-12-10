@@ -9,14 +9,6 @@ export const addComment = asyncHandler(async (req, res) => {
   const { postId } = req.params;
   const { body } = req.body;
 
-  if (!mongoose.Types.ObjectId.isValid(postId)) {
-    return res.status(400).json({ message: "Invalid Post ID" });
-  }
-
-  if (!body || body.trim().length === 0) {
-    return res.status(400).json({ message: "Comment body is required" });
-  }
-
   const session = await mongoose.startSession();
   let comment;
   let post;
@@ -64,14 +56,6 @@ export const addComment = asyncHandler(async (req, res) => {
 export const replyToComment = asyncHandler(async (req, res) => {
   const { postId, commentId } = req.params;
   const { body } = req.body;
-
-  if (!mongoose.Types.ObjectId.isValid(postId) || !mongoose.Types.ObjectId.isValid(commentId)) {
-    return res.status(400).json({ message: "Invalid ID format" });
-  }
-
-  if (!body || body.trim().length === 0) {
-    return res.status(400).json({ message: "Reply body is required" });
-  }
 
   const session = await mongoose.startSession();
   let reply;
@@ -129,10 +113,6 @@ export const replyToComment = asyncHandler(async (req, res) => {
 export const editComment = asyncHandler(async (req, res) => {
   const comment = req.comment;
   const { body } = req.body;
-
-  if (!body || body.trim().length === 0) {
-    return res.status(400).json({ message: "Comment body is required" });
-  }
 
   if (comment.isDeleted) {
     return res.status(400).json({ message: "Cannot edit a deleted comment" });
@@ -247,10 +227,6 @@ export const getComments = asyncHandler(async (req, res) => {
 export const getReplies = asyncHandler(async (req, res) => {
   const { commentId } = req.params;
   const userId = req.user._id;
-
-  if (!mongoose.Types.ObjectId.isValid(commentId)) {
-    return res.status(400).json({ message: "Invalid Comment ID" });
-  }
 
   const page = Math.max(1, Number(req.query.page || 1));
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));

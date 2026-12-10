@@ -341,8 +341,7 @@ function PostEditor({
             type="button"
             onClick={handlePublish}
             disabled={isPending || isUploading}
-            className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl flex items-center gap-2 transition-all text-xs disabled:opacity-50 cursor-pointer"
-            style={{ boxShadow: "0 0 12px rgba(16,185,129,0.25)" }}
+            className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold border border-emerald-400/30 rounded-xl flex items-center gap-2 transition-all text-xs disabled:opacity-50 cursor-pointer shadow-sm active:scale-[0.98]"
           >
             {isPending ? (
               <><i className="fa-solid fa-circle-notch fa-spin text-[10px]"></i>{pendingLabel}</>
