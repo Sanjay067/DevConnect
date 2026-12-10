@@ -36,3 +36,12 @@ export const ratingLimiter = rateLimit({
   message: { message: "Too many rating actions, please slow down." },
 });
 
+/** Very strict limit for password reset requests & submissions */
+export const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.PASSWORD_RESET_RATE_LIMIT_MAX || 5),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many password reset attempts, please try again in 15 minutes." },
+});
+
