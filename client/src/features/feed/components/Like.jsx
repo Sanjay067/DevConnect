@@ -1,11 +1,14 @@
 import React, { useState, useRef } from 'react';
+import { useAuthPrompt } from '@/shared/components/AuthPromptProvider';
 
 function Like({ initialLiked, initialLikeCount, onToggle }) {
     const [isLiked, setIsLiked] = useState(initialLiked);
     const [likeCount, setLikeCount] = useState(initialLikeCount || 0);
     const debounceTimer = useRef(null);
+    const { requireAuth } = useAuthPrompt();
 
     const handleLikeClick = () => {
+        if (!requireAuth("like comments")) return;
         const newIsLiked = !isLiked;
         setIsLiked(newIsLiked);
         setLikeCount((prev) => newIsLiked ? prev + 1 : prev - 1);

@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { verifyAccessToken } from "../../middlewares/verifyAccessToken.middleware.js";
+import {
+  verifyAccessToken,
+  optionalVerifyAccessToken,
+} from "../../middlewares/verifyAccessToken.middleware.js";
 import { toggleLikeComment } from "../like/likes.controller.js";
 import {
   addComment,
@@ -24,7 +27,7 @@ const router = Router({ mergeParams: true });
 
 router
   .route("/")
-  .get(verifyAccessToken, validate(commentPostParamSchema, "params"), getComments)
+  .get(optionalVerifyAccessToken, validate(commentPostParamSchema, "params"), getComments)
   .post(
     verifyAccessToken,
     upload.none(),
@@ -35,7 +38,7 @@ router
 
 router
   .route("/:commentId/replies")
-  .get(verifyAccessToken, validate(commentIdParamSchema, "params"), getReplies)
+  .get(optionalVerifyAccessToken, validate(commentIdParamSchema, "params"), getReplies)
   .post(
     verifyAccessToken,
     upload.none(),

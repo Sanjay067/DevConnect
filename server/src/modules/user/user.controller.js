@@ -213,8 +213,9 @@ export const getAllProfiles = asyncHandler(async (req, res) => {
   const skip = (page - 1) * limit;
   const { q } = req.query;
 
-  // Query Profiles excluding the current user's profile
-  let filter = { userId: { $ne: req.user._id } };
+  // Exclude the current user's profile when authenticated
+  const baseFilter = req.user?._id ? { userId: { $ne: req.user._id } } : {};
+  let filter = baseFilter;
 
   if (q && String(q).trim()) {
     const safeQuery = escapeRegex(String(q).trim());
@@ -227,7 +228,7 @@ export const getAllProfiles = asyncHandler(async (req, res) => {
     const userIds = matchingUsers.map((u) => u._id);
 
     filter = {
-      userId: { $ne: req.user._id },
+      ...baseFilter,
       $or: [
         { userId: { $in: userIds } },
         { skills: { $regex: safeQuery, $options: "i" } }

@@ -11,7 +11,10 @@ import {
 } from "./posts.controller.js";
 import { toggleLikePost, getPostLikes } from "../like/likes.controller.js";
 import { ratePost } from "../rating/ratings.controller.js";
-import { verifyAccessToken } from "../../middlewares/verifyAccessToken.middleware.js";
+import {
+  verifyAccessToken,
+  optionalVerifyAccessToken,
+} from "../../middlewares/verifyAccessToken.middleware.js";
 import { isPostAuthor } from "../../middlewares/isPostAuthor.middleware.js";
 import commentRoutes from "../comment/comments.routes.js";
 import { uploadPostMedia, uploadTempMedia } from "../../config/cloudinary.js";
@@ -43,7 +46,7 @@ router.post(
 
 router.get(
   "/user/:userId",
-  verifyAccessToken,
+  optionalVerifyAccessToken,
   validate(userPostsParamSchema, "params"),
   getPublicUserPosts
 );
@@ -61,7 +64,7 @@ router
 
 router
   .route("/:postId")
-  .get(verifyAccessToken, validate(postIdParamSchema, "params"), getPostById)
+  .get(optionalVerifyAccessToken, validate(postIdParamSchema, "params"), getPostById)
   .patch(
     verifyAccessToken,
     validate(postIdParamSchema, "params"),

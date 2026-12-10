@@ -35,6 +35,10 @@ const processQueue = (error) => {
 const needsCsrf = (method) =>
   ["post", "put", "patch", "delete"].includes(String(method || "").toLowerCase());
 
+const hasSessionMarker = () =>
+  typeof document !== "undefined" &&
+  document.cookie.split(";").some((c) => c.trim().startsWith("is_authenticated=true"));
+
 const getCsrfToken = async () => {
   if (csrfToken) return csrfToken;
 
@@ -98,6 +102,11 @@ apiClient.interceptors.response.use(
         return Promise.reject(error);
       }
 
+      // Guests have no active session cookie — skip refresh and avoid redirecting away from public pages
+      if (!hasSessionMarker()) {
+        return Promise.reject(error);
+      }
+
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -129,8 +138,8 @@ apiClient.interceptors.response.use(
         document.cookie = "is_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
         if (
           typeof window !== "undefined" &&
-          window.location.pathname !== "/auth" &&
-          window.location.pathname !== "/"
+          (window.location.pathname.startsWith("/onboarding") ||
+            /^\/posts\/[^/]+\/edit(\/|$)/.test(window.location.pathname))
         ) {
           window.location.href = "/auth";
         }

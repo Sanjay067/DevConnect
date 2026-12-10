@@ -106,6 +106,13 @@ export default function Home() {
                   <span>Start building in public</span>
                   <i className="fa-solid fa-arrow-right text-xs"></i>
                 </button>
+                <button
+                  onClick={() => router.push("/feed")}
+                  className="px-6 py-3.5 rounded-xl font-semibold text-zinc-200 bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] hover:border-zinc-600 transition-all flex items-center gap-2 text-sm sm:text-base cursor-pointer active:scale-[0.98]"
+                >
+                  <i className="fa-regular fa-eye text-emerald-400 text-xs"></i>
+                  <span>Explore as Guest</span>
+                </button>
               </div>
             </div>
 
@@ -213,6 +220,13 @@ export default function Home() {
               >
                 <span>Create Your Profile</span>
                 <i className="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+              <button
+                onClick={() => router.push("/feed")}
+                className="px-6 py-3.5 rounded-xl font-semibold text-zinc-200 bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] hover:border-zinc-600 transition-all flex items-center gap-2 text-sm sm:text-base cursor-pointer active:scale-[0.98]"
+              >
+                <i className="fa-regular fa-eye text-emerald-400 text-xs"></i>
+                <span>Browse Feed as Guest</span>
               </button>
             </div>
           </div>

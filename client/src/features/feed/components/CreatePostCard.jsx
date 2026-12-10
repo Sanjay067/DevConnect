@@ -2,11 +2,15 @@
 
 import React, { useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 export default function CreatePostCard() {
   const router = useRouter();
+  const { requireAuth } = useAuthPrompt();
 
-  const handleNavigate = () => {
+  const handleNavigate = (e) => {
+    if (e) e.stopPropagation();
+    if (!requireAuth("create and publish a project showcase")) return;
     router.push("/posts/create");
   };
 

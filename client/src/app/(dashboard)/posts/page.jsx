@@ -2,15 +2,30 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import { useSelector } from "react-redux";
 import { getUserPosts } from "@/services/postService";
 import PostCard from "@/features/feed/components/PostCard";
 import Loader from "@/shared/components/Loader";
+import AuthRequiredCard from "@/shared/components/AuthRequiredCard";
 
 export default function MyPostsPage() {
+    const { user, isCheckingAuth } = useSelector((state) => state.auth);
     const { data: postsData, isLoading, isError, error } = useQuery({
         queryKey: ["myPosts"],
         queryFn: () => getUserPosts().then((res) => res.data),
+        enabled: !!user?._id,
     });
+
+    if (!isCheckingAuth && !user?._id) {
+        return (
+            <AuthRequiredCard
+                icon="fa-solid fa-layer-group"
+                title="Manage Your Projects"
+                description="Sign in to view, edit, and feature your published developer showcases."
+                nextPath="/posts"
+            />
+        );
+    }
 
     const posts = postsData?.posts || [];
 

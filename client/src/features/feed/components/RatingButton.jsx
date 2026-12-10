@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 const SCORE_LABELS = {
   1: "Needs Work",
@@ -26,6 +27,7 @@ const SCORE_LABELS = {
  */
 export default function RatingButton({ post, onRate, isOwnPost: isOwnPostProp }) {
   const currentUser = useSelector((state) => state.auth.user);
+  const { requireAuth, isLoggedIn } = useAuthPrompt();
   const isOwnPost = isOwnPostProp ?? Boolean(post?.isAuthor || (currentUser?._id && post?.author?._id === currentUser?._id));
 
   const [showPopover, setShowPopover] = useState(false);
@@ -78,13 +80,13 @@ export default function RatingButton({ post, onRate, isOwnPost: isOwnPostProp })
   }, [showPopover]);
 
   const openPopover = () => {
-    if (isOwnPost) return;
+    if (isOwnPost || !isLoggedIn) return;
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setShowPopover(true);
   };
 
   const scheduleClose = () => {
-    if (isOwnPost) return;
+    if (isOwnPost || !isLoggedIn) return;
     closeTimerRef.current = setTimeout(() => {
       setShowPopover(false);
       setHoveredScore(null);
@@ -93,6 +95,7 @@ export default function RatingButton({ post, onRate, isOwnPost: isOwnPostProp })
 
   const handleSelectScore = (score) => {
     if (isOwnPost) return;
+    if (!requireAuth("rate projects (1–10)")) return;
     onRate(score);
     setShowPopover(false);
     setHoveredScore(null);
@@ -124,6 +127,7 @@ export default function RatingButton({ post, onRate, isOwnPost: isOwnPostProp })
         onClick={(e) => {
           e.stopPropagation();
           if (isOwnPost) return;
+          if (!requireAuth("rate projects (1–10)")) return;
           setShowPopover((v) => !v);
         }}
         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0

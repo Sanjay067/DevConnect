@@ -21,13 +21,19 @@ export const middleware = (request) => {
 
   const isAuthPage = pathname.startsWith("/auth");
   const isPublicPage = pathname === "/";
+  const isAuthOnlyPage =
+    pathname.startsWith("/onboarding") ||
+    /^\/posts\/[^/]+\/edit(\/|$)/.test(pathname);
   const isPrefetch =
     request.headers.get("x-middleware-prefetch") === "1" ||
     request.headers.get("purpose") === "prefetch";
 
-  // If user is not logged in and tries to access protected pages
-  if (!isLoggedIn && !isAuthPage && !isPublicPage) {
-    return NextResponse.redirect(new URL("/auth", request.url));
+  // Redirect unauthenticated users only from strict auth-only pages (onboarding & edit)
+  // Public feed/posts/network/profiles and gated tabs handle guest mode gracefully in-app.
+  if (!isLoggedIn && isAuthOnlyPage) {
+    const authUrl = new URL("/auth", request.url);
+    authUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(authUrl);
   }
 
   // If user is logged in, redirect away from auth page to feed (skip prefetch)

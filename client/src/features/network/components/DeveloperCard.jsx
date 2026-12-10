@@ -5,15 +5,21 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
 import { getTechIconClass } from "@/shared/lib/techIcons";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 const MAX_SKILLS = 4;
 
 export default function DeveloperCard({ profile, followStatus = "not_following", onToggleFollow, isPending }) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { requireAuth } = useAuthPrompt();
   const isNewbie = !profile.bio && (!profile.skills || profile.skills.length === 0) && (profile.projectsCount || 0) === 0;
 
-  const handleMessageClick = () => {
+  const handleMessageClick = (e) => {
+    if (!requireAuth("message developers")) {
+      e.preventDefault();
+      return;
+    }
     if (profile?._id) {
       queryClient.setQueryData(["publicProfile", String(profile._id)], {
         user: {
@@ -114,7 +120,10 @@ export default function DeveloperCard({ profile, followStatus = "not_following",
             <button
               type="button"
               disabled={isPending}
-              onClick={() => onToggleFollow(profile._id)}
+              onClick={() => {
+                if (!requireAuth("follow developers")) return;
+                onToggleFollow(profile._id);
+              }}
               className={`flex-1 rounded-xl py-2 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer active:scale-[0.98] ${followStatus === "following"
                   ? "border border-zinc-700 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                   : followStatus === "follow_back"

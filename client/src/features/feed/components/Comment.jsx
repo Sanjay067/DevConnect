@@ -5,6 +5,7 @@ import { useComments, useAddComment, useLikeComment, useReplies, useAddReply, us
 import { resolveProfilePicture } from '@/shared/lib/imageHelpers';
 import Like from './Like';
 import { useSelector } from 'react-redux';
+import { useAuthPrompt } from '@/shared/components/AuthPromptProvider';
 
 const formatTimeAgo = (dateString) => {
   if (!dateString) return "";
@@ -58,8 +59,10 @@ function Comment({ postId }) {
   } = useComments(postId);
   const { mutate: submitComment, isPending } = useAddComment();
   const { mutate: executeLikeComment } = useLikeComment();
+  const { requireAuth, isLoggedIn } = useAuthPrompt();
 
   const handleSubmit = () => {
+    if (!requireAuth("comment on projects")) return;
     if (!commentInput.trim()) return;
 
     submitComment({ postId, body: commentInput }, {
@@ -123,29 +126,39 @@ function Comment({ postId }) {
 
 
       <div className="p-4 border-t border-zinc-800 bg-zinc-900 shrink-0">
-        <div className="flex gap-2">
-
-          <input
-            type="text"
-            placeholder="Add a comment..."
-            className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/10 transition-all"
-            name='comment'
-            value={commentInput}
-            onChange={handleChange}
-            onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
-          />
+        {isLoggedIn ? (
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Add a comment..."
+              className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/10 transition-all"
+              name='comment'
+              value={commentInput}
+              onChange={handleChange}
+              onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+            />
+            <button
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold w-9 h-9 flex items-center justify-center rounded-xl transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
+              onClick={handleSubmit}
+              disabled={isPending || !commentInput.trim()}
+            >
+              {isPending ? (
+                <i className="fa-solid fa-circle-notch fa-spin text-xs"></i>
+              ) : (
+                <i className="fa-solid fa-paper-plane text-xs"></i>
+              )}
+            </button>
+          </div>
+        ) : (
           <button
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold w-9 h-9 flex items-center justify-center rounded-xl transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
-            onClick={handleSubmit}
-            disabled={isPending || !commentInput.trim()}
+            type="button"
+            onClick={() => requireAuth("comment on projects")}
+            className="w-full flex items-center justify-between bg-zinc-950 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 text-xs text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer"
           >
-            {isPending ? (
-              <i className="fa-solid fa-circle-notch fa-spin text-xs"></i>
-            ) : (
-              <i className="fa-solid fa-paper-plane text-xs"></i>
-            )}
+            <span>Sign in to join the discussion...</span>
+            <span className="text-emerald-400 font-semibold">Sign In</span>
           </button>
-        </div>
+        )}
       </div>
 
     </div >
@@ -174,7 +187,8 @@ function CommentItem({ comment, postId, isReply = false }) {
   const { mutate: executeDeleteComment, isPending: isDeletePending } = useDeleteComment();
 
   const currentUser = useSelector((state) => state.auth.user);
-  const isOwnComment = String(comment.author?._id) === String(currentUser?._id);
+  const { requireAuth, isLoggedIn } = useAuthPrompt();
+  const isOwnComment = Boolean(currentUser?._id && String(comment.author?._id) === String(currentUser._id));
 
   const replyInputContainerRef = useRef(null);
 
@@ -219,6 +233,7 @@ function CommentItem({ comment, postId, isReply = false }) {
   }, [isRepliesExpanded]);
 
   const handleReplySubmit = () => {
+    if (!requireAuth("reply to comments")) return;
     if (!replyInput.trim()) return;
 
     submitReply(
@@ -254,7 +269,11 @@ function CommentItem({ comment, postId, isReply = false }) {
               {!isOwnComment && (
                 <>
                   <span className="text-zinc-600 text-[10px] translate-y-[1px]">•</span>
-                  <button className="text-emerald-500 hover:text-emerald-400 font-bold transition-all text-xs translate-y-[1px] cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => requireAuth("follow developers")}
+                    className="text-emerald-500 hover:text-emerald-400 font-bold transition-all text-xs translate-y-[1px] cursor-pointer"
+                  >
                     Follow
                   </button>
                 </>
@@ -378,25 +397,38 @@ function CommentItem({ comment, postId, isReply = false }) {
           )}
 
           <div ref={replyInputContainerRef} className="flex gap-2 mt-1">
-            <input
-              type="text"
-              placeholder="Reply to this comment..."
-              className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/10 transition-all"
-              value={replyInput}
-              onChange={(e) => setReplyInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleReplySubmit()}
-            />
-            <button
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold w-7 h-7 flex items-center justify-center rounded-xl transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
-              onClick={handleReplySubmit}
-              disabled={isReplySubmitting || !replyInput.trim()}
-            >
-              {isReplySubmitting ? (
-                <i className="fa-solid fa-circle-notch fa-spin text-[10px]"></i>
-              ) : (
-                <i className="fa-solid fa-paper-plane text-[10px]"></i>
-              )}
-            </button>
+            {isLoggedIn ? (
+              <>
+                <input
+                  type="text"
+                  placeholder="Reply to this comment..."
+                  className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/10 transition-all"
+                  value={replyInput}
+                  onChange={(e) => setReplyInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleReplySubmit()}
+                />
+                <button
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold w-7 h-7 flex items-center justify-center rounded-xl transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
+                  onClick={handleReplySubmit}
+                  disabled={isReplySubmitting || !replyInput.trim()}
+                >
+                  {isReplySubmitting ? (
+                    <i className="fa-solid fa-circle-notch fa-spin text-[10px]"></i>
+                  ) : (
+                    <i className="fa-solid fa-paper-plane text-[10px]"></i>
+                  )}
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => requireAuth("reply to comments")}
+                className="flex-1 flex items-center justify-between bg-zinc-950 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-3.5 py-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer"
+              >
+                <span>Sign in to reply...</span>
+                <span className="text-emerald-400 font-semibold">Sign In</span>
+              </button>
+            )}
           </div>
         </div>
       )}

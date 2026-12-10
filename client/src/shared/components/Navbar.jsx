@@ -120,14 +120,23 @@ function Navbar() {
                             style={{ color: "var(--text)" }}
                         />
                     </div>
-                    <button
-                        type="button"
-                        onClick={logoutHandler}
-                        aria-label="Logout"
-                        className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 flex items-center justify-center cursor-pointer text-xs transition-colors shrink-0"
-                    >
-                        <i className="fa-solid fa-arrow-right-from-bracket" />
-                    </button>
+                    {currentUser ? (
+                        <button
+                            type="button"
+                            onClick={logoutHandler}
+                            aria-label="Logout"
+                            className="w-8 h-8 rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 flex items-center justify-center cursor-pointer text-xs transition-colors shrink-0"
+                        >
+                            <i className="fa-solid fa-arrow-right-from-bracket" />
+                        </button>
+                    ) : (
+                        <Link
+                            href="/auth?mode=login"
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold transition-colors shrink-0"
+                        >
+                            Sign In
+                        </Link>
+                    )}
                 </div>
             )}
 
@@ -219,14 +228,31 @@ function Navbar() {
 
                     {/* Right Section */}
                     <div className="flex items-center justify-end gap-2">
-                        <button
-                            type="button"
-                            onClick={logoutHandler}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 hover:bg-zinc-900/50 transition-all text-xs font-semibold cursor-pointer"
-                        >
-                            <i className="fa-solid fa-arrow-right-from-bracket text-xs"></i>
-                            <span>Logout</span>
-                        </button>
+                        {currentUser ? (
+                            <button
+                                type="button"
+                                onClick={logoutHandler}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 hover:bg-zinc-900/50 transition-all text-xs font-semibold cursor-pointer"
+                            >
+                                <i className="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                                <span>Logout</span>
+                            </button>
+                        ) : (
+                            <div className="flex items-center gap-2">
+                                <Link
+                                    href="/auth?mode=login"
+                                    className="px-3 py-1.5 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-semibold"
+                                >
+                                    Sign In
+                                </Link>
+                                <Link
+                                    href="/auth?mode=signup"
+                                    className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400/30 transition-all text-xs font-semibold shadow-sm"
+                                >
+                                    Join
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
