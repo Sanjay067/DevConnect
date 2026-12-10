@@ -10,6 +10,7 @@ import { useSelector } from 'react-redux';
 import { getTechIconClass } from '@/shared/lib/techIcons';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useFollowSystem } from "@/shared/hooks/useFollowSystem";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 import { deletePost, toggleFeaturePost } from "@/services/postService";
 
@@ -34,6 +35,7 @@ function PostCard({ post, showMenu }) {
     const queryClient = useQueryClient();
     const { debouncedRate } = useRatePost();
     const { getFollowStatus, toggleFollow, isPending: isFollowPending, activeTargetId } = useFollowSystem();
+    const { requireAuth } = useAuthPrompt();
     const [isCommentDialogOpen, setIsCommentDialogOpen] = useState(false);
     const [showDropdown, setShowDropdown] = useState(false);
     const currentUser = useSelector((state) => state.auth.user);
@@ -125,7 +127,10 @@ function PostCard({ post, showMenu }) {
                 {!isOwnPost && (
                     <button
                         type="button"
-                        onClick={() => toggleFollow(post.author?._id)}
+                        onClick={() => {
+                            if (!requireAuth("follow developers")) return;
+                            toggleFollow(post.author?._id);
+                        }}
                         disabled={isThisAuthorPending}
                         className={`font-semibold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer transition-all disabled:opacity-60 ${authorFollowStatus === "following"
                                 ? "border border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"

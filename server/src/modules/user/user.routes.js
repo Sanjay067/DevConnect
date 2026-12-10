@@ -10,7 +10,10 @@ import {
   updateBanner,
 } from "./user.controller.js";
 import { uploadAvatar, uploadBanner } from "../../config/cloudinary.js";
-import { verifyAccessToken } from "../../middlewares/verifyAccessToken.middleware.js";
+import {
+  verifyAccessToken,
+  optionalVerifyAccessToken,
+} from "../../middlewares/verifyAccessToken.middleware.js";
 import { validate } from "../../middlewares/validate.middleware.js";
 import {
   userIdParamSchema,
@@ -26,18 +29,18 @@ router.get("/profiles/me", verifyAccessToken, getMyProfile);
 // Another user's profile (for deep links)
 router.get(
   "/profile/:userId",
-  verifyAccessToken,
+  optionalVerifyAccessToken,
   validate(userIdParamSchema, "params"),
   getPublicUserProfile
 );
 
 // Get all profiles
-router.get("/profiles", verifyAccessToken, getAllProfiles);
+router.get("/profiles", optionalVerifyAccessToken, getAllProfiles);
 
 // Search users
 router.get(
   "/search",
-  verifyAccessToken,
+  optionalVerifyAccessToken,
   validate(searchQuerySchema, "query"),
   searchUsers
 );

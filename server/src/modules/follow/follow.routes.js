@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { verifyAccessToken } from "../../middlewares/verifyAccessToken.middleware.js";
+import {
+  verifyAccessToken,
+  optionalVerifyAccessToken,
+} from "../../middlewares/verifyAccessToken.middleware.js";
 import { followUser, unfollowUser, getFollowers, getFollowing } from "./follow.controller.js";
 import { validate } from "../../middlewares/validate.middleware.js";
 import { followingIdParamSchema, userIdParamSchema } from "./follow.validation.js";
@@ -22,14 +25,14 @@ router.delete(
 
 router.get(
   "/:userId/followers",
-  verifyAccessToken,
+  optionalVerifyAccessToken,
   validate(userIdParamSchema, "params"),
   getFollowers
 );
 
 router.get(
   "/:userId/following",
-  verifyAccessToken,
+  optionalVerifyAccessToken,
   validate(userIdParamSchema, "params"),
   getFollowing
 );

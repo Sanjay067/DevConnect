@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 const MAX_RECOMMENDED = 3;
 
@@ -13,6 +14,7 @@ export default function RecommendedDevelopers({
   isPending,
   onResetSearch 
 }) {
+  const { requireAuth } = useAuthPrompt();
   const recommended = React.useMemo(() => {
     return profiles
       .filter((p) => {
@@ -75,7 +77,10 @@ export default function RecommendedDevelopers({
               <button
                 type="button"
                 disabled={cardPending}
-                onClick={() => onToggleFollow(profile._id)}
+                onClick={() => {
+                  if (!requireAuth("follow developers")) return;
+                  onToggleFollow(profile._id);
+                }}
                 className={`mt-4 w-full rounded-xl py-1.5 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer active:scale-[0.98] ${
                   followStatus === "following"
                     ? "border border-zinc-700 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"

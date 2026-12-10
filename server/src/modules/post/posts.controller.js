@@ -90,25 +90,31 @@ export const getPostById = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: "Post not found" });
   }
 
-  const userId = req.user._id;
-  const isAuthor = post.author._id.toString() === userId.toString();
+  const userId = req.user?._id || null;
+  const isAuthor = Boolean(userId && post.author._id.toString() === userId.toString());
 
-  const [userLike, userRating] = await Promise.all([
-    Like.findOne({
-      userId,
-      targetId: post._id,
-      targetType: "Post",
-    }).select("_id"),
-    Rating.findOne({
-      userId,
-      postId: post._id,
-    }).select("score"),
-  ]);
+  let userRatingsMap = {};
+  let likedSet = new Set();
 
-  const userRatingsMap = userRating ? { [String(post._id)]: userRating.score } : {};
-  const likedSet = userLike ? new Set([String(post._id)]) : new Set();
+  if (userId) {
+    const [userLike, userRating] = await Promise.all([
+      Like.findOne({
+        userId,
+        targetId: post._id,
+        targetType: "Post",
+      }).select("_id"),
+      Rating.findOne({
+        userId,
+        postId: post._id,
+      }).select("score"),
+    ]);
+
+    if (userRating) userRatingsMap = { [String(post._id)]: userRating.score };
+    if (userLike) likedSet = new Set([String(post._id)]);
+  }
+
   const enriched = enrichPostWithRating(post.toObject(), userRatingsMap, likedSet);
-  if (userLike && !enriched.userRatingScore) {
+  if (likedSet.size > 0 && !enriched.userRatingScore) {
     enriched.userRatingScore = 10;
     enriched.isLiked = true;
   }

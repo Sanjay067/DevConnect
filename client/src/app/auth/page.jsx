@@ -43,6 +43,8 @@ function AuthForm() {
   const registerMutation = useRegister();
 
   const mode = searchParams.get("mode");
+  const rawNext = searchParams.get("next") || "";
+  const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "";
   const [isLogin, setIsLogin] = useState(mode !== "signup" && mode !== "register");
 
   useEffect(() => {
@@ -75,7 +77,7 @@ function AuthForm() {
         {
           onSuccess: () => {
             document.cookie = "is_authenticated=true; path=/; max-age=3600; SameSite=Lax";
-            window.location.href = "/feed";
+            window.location.href = safeNext || "/feed";
           }
         }
       );
@@ -254,6 +256,17 @@ function AuthForm() {
               {isLogin ? "Sign up" : "Sign in"}
             </button>
           </p>
+
+          {/* Skip login / Guest access */}
+          <div className="mt-5 pt-5 border-t border-zinc-800/80 text-center">
+            <Link
+              href="/feed"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white transition-all"
+            >
+              <i className="fa-regular fa-eye text-emerald-400 text-xs"></i>
+              <span>Skip for now — Explore as Guest</span>
+            </Link>
+          </div>
         </div>
 
 

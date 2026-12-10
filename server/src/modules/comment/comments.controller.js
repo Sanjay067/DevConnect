@@ -171,7 +171,7 @@ export const deleteComment = asyncHandler(async (req, res) => {
 
 export const getComments = asyncHandler(async (req, res) => {
   const { postId } = req.params;
-  const userId = req.user._id;
+  const userId = req.user?._id || null;
 
   if (!mongoose.Types.ObjectId.isValid(postId)) {
     return res.status(400).json({ message: "Invalid Post ID" });
@@ -201,12 +201,15 @@ export const getComments = asyncHandler(async (req, res) => {
   ]);
 
   const commentIds = comments.map((c) => c._id);
-  const likes = await Like.find({
-    userId,
-    targetType: "Comment",
-    targetId: { $in: commentIds },
-  }).select("targetId");
-  const likedCommentIds = new Set(likes.map((l) => String(l.targetId)));
+  let likedCommentIds = new Set();
+  if (userId && commentIds.length > 0) {
+    const likes = await Like.find({
+      userId,
+      targetType: "Comment",
+      targetId: { $in: commentIds },
+    }).select("targetId");
+    likedCommentIds = new Set(likes.map((l) => String(l.targetId)));
+  }
 
   const commentsWithReplies = comments.map((comment) => ({
     ...comment,
@@ -226,7 +229,7 @@ export const getComments = asyncHandler(async (req, res) => {
 
 export const getReplies = asyncHandler(async (req, res) => {
   const { commentId } = req.params;
-  const userId = req.user._id;
+  const userId = req.user?._id || null;
 
   const page = Math.max(1, Number(req.query.page || 1));
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
@@ -248,12 +251,15 @@ export const getReplies = asyncHandler(async (req, res) => {
   ]);
 
   const replyIds = replies.map((r) => r._id);
-  const likes = await Like.find({
-    userId,
-    targetType: "Comment",
-    targetId: { $in: replyIds },
-  }).select("targetId");
-  const likedReplyIds = new Set(likes.map((l) => String(l.targetId)));
+  let likedReplyIds = new Set();
+  if (userId && replyIds.length > 0) {
+    const likes = await Like.find({
+      userId,
+      targetType: "Comment",
+      targetId: { $in: replyIds },
+    }).select("targetId");
+    likedReplyIds = new Set(likes.map((l) => String(l.targetId)));
+  }
 
   const repliesWithLikeState = replies.map((reply) => ({
     ...reply,

@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { getCsrfToken } from "@/services/authService";
 import { checkAuth } from "@/store/authSlice";
 import { SocketProvider } from "@/shared/context/SocketContext";
+import { AuthPromptProvider } from "@/shared/components/AuthPromptProvider";
 
 export default function Providers({ children }) {
 
@@ -28,8 +29,10 @@ export default function Providers({ children }) {
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <SocketProvider>
-          <InitApp />
-          {children}
+          <AuthPromptProvider>
+            <InitApp />
+            {children}
+          </AuthPromptProvider>
         </SocketProvider>
       </QueryClientProvider>
     </Provider>

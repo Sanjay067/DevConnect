@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
 import { getNormalizedLinks } from "@/shared/lib/socialLinks";
+import { useAuthPrompt } from "@/shared/components/AuthPromptProvider";
 
 export default function ProfileHeader({
   profile,
@@ -19,8 +20,13 @@ export default function ProfileHeader({
 }) {
   const queryClient = useQueryClient();
   const fileInputRef = useRef(null);
+  const { requireAuth } = useAuthPrompt();
 
-  const handleMessageClick = () => {
+  const handleMessageClick = (e) => {
+    if (!requireAuth("message developers")) {
+      e.preventDefault();
+      return;
+    }
     if (user?._id) {
       queryClient.setQueryData(["publicProfile", String(user._id)], {
         user: {
@@ -182,7 +188,10 @@ export default function ProfileHeader({
               <>
                 <button
                   type="button"
-                  onClick={onToggleFollow}
+                  onClick={() => {
+                    if (!requireAuth("follow developers")) return;
+                    onToggleFollow();
+                  }}
                   disabled={isFollowPending}
                   className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-lg cursor-pointer flex items-center gap-2 disabled:opacity-60 ${
                     followStatus === "following"

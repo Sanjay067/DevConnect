@@ -7,17 +7,21 @@ import { asyncHandler } from "../../utils/asyncHandler.js";
 import { enrichPostWithRating } from "../post/posts.controller.js";
 
 export const getFeed = asyncHandler(async (req, res) => {
-  const userId = req.user._id;
+  const userId = req.user?._id || null;
   const page = Math.max(1, Number(req.query.page || 1));
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
 
-  // Fetch user skills for relevance scoring
-  const user = await User.findById(userId).select("skills");
-  const userSkills = (user?.skills || []).map((s) => s.toLowerCase());
+  let userSkills = [];
+  let followingIds = [];
 
-  // Fetch who the user follows
-  const follows = await Follow.find({ followerId: userId }).select("followingId");
-  const followingIds = follows.map((f) => f.followingId);
+  if (userId) {
+    const [user, follows] = await Promise.all([
+      User.findById(userId).select("skills"),
+      Follow.find({ followerId: userId }).select("followingId"),
+    ]);
+    userSkills = (user?.skills || []).map((s) => s.toLowerCase());
+    followingIds = follows.map((f) => f.followingId);
+  }
 
   const match = { isActive: true };
   const totalInDb = await Post.countDocuments(match);
@@ -127,16 +131,20 @@ export const getFeed = asyncHandler(async (req, res) => {
   const posts = await Post.aggregate(pipeline);
   const postIds = posts.map((p) => p._id);
 
-  // Batch fetch: user's likes and ratings for this page — 2 DB calls total (not N+1)
-  const [userLikes, userRatings] = await Promise.all([
-    Like.find({ userId, targetId: { $in: postIds }, targetType: "Post" }).select("targetId"),
-    Rating.find({ userId, postId: { $in: postIds } }).select("postId score"),
-  ]);
-
-  const likedSet = new Set(userLikes.map((l) => String(l.targetId)));
+  let likedSet = new Set();
   const userRatingsMap = {};
-  for (const r of userRatings) {
-    userRatingsMap[String(r.postId)] = r.score;
+
+  if (userId && postIds.length > 0) {
+    // Batch fetch: user's likes and ratings for this page — 2 DB calls total (not N+1)
+    const [userLikes, userRatings] = await Promise.all([
+      Like.find({ userId, targetId: { $in: postIds }, targetType: "Post" }).select("targetId"),
+      Rating.find({ userId, postId: { $in: postIds } }).select("postId score"),
+    ]);
+
+    likedSet = new Set(userLikes.map((l) => String(l.targetId)));
+    for (const r of userRatings) {
+      userRatingsMap[String(r.postId)] = r.score;
+    }
   }
 
   const paged = posts.map((post) =>

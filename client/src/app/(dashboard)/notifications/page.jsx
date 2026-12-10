@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { useSelector } from "react-redux";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getNotifications, markNotificationsRead } from "@/services/notificationService";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
 import { useFollowSystem } from "@/shared/hooks/useFollowSystem";
+import AuthRequiredCard from "@/shared/components/AuthRequiredCard";
 
 const formatTimeAgo = (dateString) => {
   if (!dateString) return "";
@@ -39,14 +41,16 @@ function NotificationsSkeleton() {
 
 export default function NotificationsPage() {
   const queryClient = useQueryClient();
+  const { user, isCheckingAuth } = useSelector((state) => state.auth);
   const { getFollowStatus, toggleFollow, isPending: isFollowPending, activeTargetId } = useFollowSystem();
 
   const { data: notificationsData, isLoading } = useQuery({
     queryKey: ["notifications"],
     queryFn: () => getNotifications().then((res) => res.data),
+    enabled: !!user?._id,
   });
 
-  const markReadMutation = useMutation({
+  const { mutate: markNotificationsAsRead } = useMutation({
     mutationFn: markNotificationsRead,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["unread-notifications-count"] });
@@ -54,8 +58,21 @@ export default function NotificationsPage() {
   });
 
   useEffect(() => {
-    markReadMutation.mutate();
-  }, []);
+    if (user?._id) {
+      markNotificationsAsRead();
+    }
+  }, [user?._id, markNotificationsAsRead]);
+
+  if (!isCheckingAuth && !user?._id) {
+    return (
+      <AuthRequiredCard
+        icon="fa-regular fa-bell"
+        title="Activity & Notifications"
+        description="Sign in to see who followed you and track engagement across your showcases."
+        nextPath="/notifications"
+      />
+    );
+  }
 
   const notifications = notificationsData?.notifications || [];
 
