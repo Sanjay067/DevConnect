@@ -76,12 +76,12 @@ export default function RecommendedDevelopers({
                 type="button"
                 disabled={cardPending}
                 onClick={() => onToggleFollow(profile._id)}
-                className={`mt-4 w-full rounded-xl py-1.5 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer ${
+                className={`mt-4 w-full rounded-xl py-1.5 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer active:scale-[0.98] ${
                   followStatus === "following"
-                    ? "border border-zinc-750 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+                    ? "border border-zinc-700 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                     : followStatus === "follow_back"
-                    ? "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-                    : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
+                    ? "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
+                    : "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
                 }`}
               >
                 {cardPending ? (

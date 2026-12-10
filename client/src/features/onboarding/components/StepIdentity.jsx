@@ -4,13 +4,13 @@ import React, { useRef } from "react";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
 
 const HEADLINE_PRESETS = [
-  "🚀 Full-Stack Developer",
-  "⚡ Frontend Engineer & UI Designer",
-  "🛠️ Backend & Distributed Systems",
-  "🤖 AI / Machine Learning Engineer",
-  "🎓 CS Student & Open-Source Builder",
-  "📱 Mobile App Developer (React Native / Flutter)",
-  "☁️ Cloud & DevOps Enthusiast",
+  "Full-Stack Developer",
+  "Frontend Engineer & UI Designer",
+  "Backend & Distributed Systems",
+  "AI / Machine Learning Engineer",
+  "CS Student & Open-Source Builder",
+  "Mobile App Developer (React Native / Flutter)",
+  "Cloud & DevOps Enthusiast",
 ];
 
 export default function StepIdentity({
@@ -81,7 +81,7 @@ export default function StepIdentity({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black flex items-center justify-center shadow-lg transition-transform hover:scale-110 cursor-pointer"
+            className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center border border-emerald-400/30 shadow-md transition-transform hover:scale-105 cursor-pointer active:scale-95"
             title="Upload photo"
           >
             <i className="fa-solid fa-camera text-xs"></i>
@@ -105,7 +105,7 @@ export default function StepIdentity({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="text-xs px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-medium transition-colors cursor-pointer"
+              className="text-xs px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-medium transition-colors cursor-pointer active:scale-95"
             >
               Upload New
             </button>
@@ -113,7 +113,7 @@ export default function StepIdentity({
               <button
                 type="button"
                 onClick={handleRemoveAvatar}
-                className="text-xs px-2.5 py-1.5 rounded-lg border border-red-950/40 text-red-400 hover:bg-red-950/20 font-medium transition-colors cursor-pointer"
+                className="text-xs px-2.5 py-1.5 rounded-lg border border-red-950/40 text-red-400 hover:bg-red-950/20 font-medium transition-colors cursor-pointer active:scale-95"
               >
                 Remove
               </button>

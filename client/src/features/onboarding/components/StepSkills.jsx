@@ -167,9 +167,9 @@ export default function StepSkills({ formData, setFormData }) {
                     key={sIdx}
                     type="button"
                     onClick={() => toggleSkill(skill)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer select-none ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer select-none active:scale-95 ${
                       isSelected
-                        ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
+                        ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400 shadow-sm"
                         : "bg-zinc-900/60 border-zinc-800/80 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 hover:bg-zinc-850"
                     }`}
                   >

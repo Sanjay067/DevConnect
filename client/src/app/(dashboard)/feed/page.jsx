@@ -78,14 +78,14 @@ function FeedSkeleton() {
 }
 
 function Feed() {
-    const { 
-        data: feed, 
-        isLoading, 
-        isError, 
-        error, 
-        hasNextPage, 
-        fetchNextPage, 
-        isFetchingNextPage 
+    const {
+        data: feed,
+        isLoading,
+        isError,
+        error,
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage
     } = useFeed();
 
     React.useEffect(() => {
@@ -125,7 +125,7 @@ function Feed() {
     const posts = feed?.pages ? feed.pages.flatMap((page) => page.posts || []) : [];
 
     return (
-        <main className="min-h-screen bg-gray-50 py-5">
+        <main className="min-h-screen bg-black py-5">
             <FeedWrapper posts={posts} isFetchingNextPage={isFetchingNextPage} />
         </main>
     );

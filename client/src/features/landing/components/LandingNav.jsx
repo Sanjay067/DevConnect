@@ -28,7 +28,7 @@ export default function LandingNav() {
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#18181b] border border-[#27272a] group-hover:border-[#00ff66]/50 transition-colors">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#18181b] border border-[#27272a] group-hover:border-emerald-500/50 transition-colors">
               <img
                 src="/dev.connect.png"
                 alt="dev.connect"
@@ -36,7 +36,7 @@ export default function LandingNav() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-white group-hover:text-[#00ff66] transition-colors">
+              <span className="text-lg font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
                 dev.connect
               </span>
               <span className="text-[10px] text-zinc-500 font-mono -mt-1 hidden sm:block">
@@ -51,7 +51,7 @@ export default function LandingNav() {
               href="#showcase"
               className="hover:text-white transition-colors flex items-center gap-1.5"
             >
-              <i className="fa-solid fa-code text-xs text-[#00ff66]"></i>
+              <i className="fa-solid fa-code text-xs text-emerald-400"></i>
               Showcase
             </a>
             <a
@@ -78,19 +78,19 @@ export default function LandingNav() {
           </nav>
 
           {/* CTA Buttons */}
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={() => router.push("/auth?mode=login")}
-              className="px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
             >
               Sign In
             </button>
             <button
               onClick={() => router.push("/auth?mode=signup")}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-black bg-[#00ff66] hover:bg-[#00cc52] shadow-[0_0_20px_rgba(0,255,102,0.3)] hover:shadow-[0_0_25px_rgba(0,255,102,0.5)] transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 text-white border border-emerald-400/30 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
             >
               <span>Join Now</span>
-              <i className="fa-solid fa-arrow-right text-xs"></i>
+              <i className="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
           </div>
 
@@ -98,7 +98,7 @@ export default function LandingNav() {
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={() => router.push("/auth?mode=signup")}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-black bg-[#00ff66] cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-500 hover:bg-emerald-600 border border-emerald-400/30 cursor-pointer active:scale-95 shadow-sm"
             >
               Join
             </button>
@@ -120,7 +120,7 @@ export default function LandingNav() {
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm text-zinc-300 hover:text-white py-1"
           >
-            <i className="fa-solid fa-code text-xs text-[#00ff66] mr-2"></i>
+            <i className="fa-solid fa-code text-xs text-emerald-400 mr-2"></i>
             Showcase
           </a>
           <a

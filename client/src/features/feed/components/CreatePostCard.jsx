@@ -101,7 +101,7 @@ export default function CreatePostCard() {
           <button
             type="button"
             onClick={handleNavigate}
-            className="ml-auto px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center gap-2 transition-all cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.3)] shrink-0"
+            className="ml-auto px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold border border-emerald-400/30 text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm active:scale-[0.98] shrink-0"
           >
             <i className="fa-solid fa-paper-plane text-xs" />
             <span>Post</span>
