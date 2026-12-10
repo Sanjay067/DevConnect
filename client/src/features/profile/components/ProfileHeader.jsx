@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { resolveProfilePicture } from "@/shared/lib/imageHelpers";
@@ -7,19 +9,16 @@ import { getNormalizedLinks } from "@/shared/lib/socialLinks";
 export default function ProfileHeader({
   profile,
   user,
-  posts,
   isOwnProfile,
   followStatus = "not_following",
   isFollowPending = false,
-  isBannerPending,
+  isBannerPending = false,
   onToggleFollow,
   onEditClick,
   onUploadBanner,
-  onProjectsClick,
-  onFollowersClick,
-  onFollowingClick,
 }) {
   const queryClient = useQueryClient();
+  const fileInputRef = useRef(null);
 
   const handleMessageClick = () => {
     if (user?._id) {
@@ -42,63 +41,142 @@ export default function ProfileHeader({
     }
   };
 
-  const websiteLink = getNormalizedLinks(profile?.socialLinks).find(
-    (l) => l.platform === "portfolio" || l.platform === "custom"
-  ) || getNormalizedLinks(profile?.socialLinks)[0];
+  const normalizedLinks = getNormalizedLinks(profile?.socialLinks);
+  const websiteLink =
+    normalizedLinks.find(
+      (l) => l.platform === "portfolio" || l.platform === "custom"
+    ) || normalizedLinks[0];
+
+  const hasBanner = Boolean(profile?.bannerPicture);
 
   return (
-    <div className="bg-zinc-950/50 rounded-2xl border border-zinc-800/80 shadow-xl overflow-hidden mb-8 backdrop-blur-sm">
-      {/* Cover Banner */}
-      <div className="h-28 sm:h-36 md:h-48 w-full relative group/banner border-b border-zinc-800 bg-zinc-950">
-        {profile?.bannerPicture ? (
-          <img src={profile.bannerPicture} alt="Profile Banner" className="w-full h-full object-cover" />
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/50 via-zinc-900 to-zinc-950">
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-500 via-transparent to-transparent"></div>
-          </div>
-        )}
-        
-        {/* Change Banner overlay for owner */}
+    <div className="relative rounded-3xl bg-zinc-950/60 border border-zinc-800/80 shadow-2xl backdrop-blur-md overflow-hidden mb-6">
+      {/* Hidden Banner Upload Input for Owner */}
+      {isOwnProfile && (
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={handleBannerChange}
+          disabled={isBannerPending}
+        />
+      )}
+
+      {/* ── Breadcrumb Navigation ── */}
+      <div className="flex items-center justify-between px-5 sm:px-8 py-3.5 border-b border-zinc-900/90 text-xs font-semibold text-zinc-400 bg-zinc-950/40">
+        <div className="flex items-center gap-2">
+          <Link
+            href="/feed"
+            className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"
+          >
+            <i className="fa-solid fa-compass text-[11px] text-zinc-400" />
+            <span>Community</span>
+          </Link>
+          <span className="text-zinc-700">/</span>
+          <span className="text-zinc-300 font-bold">
+            @{user?.username || "developer"}
+          </span>
+        </div>
+
+        {/* Change Banner button (compact header breadcrumb action) */}
         {isOwnProfile && (
-          <label className="absolute right-3 top-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold bg-zinc-950/80 hover:bg-zinc-900 text-zinc-300 hover:text-zinc-100 cursor-pointer transition-all border border-zinc-800 opacity-0 group-hover/banner:opacity-100 backdrop-blur-sm shadow-md">
-            <i className="fa-solid fa-camera" aria-hidden="true"></i>
-            {isBannerPending ? "Uploading..." : "Change Banner"}
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleBannerChange}
-              disabled={isBannerPending}
-            />
-          </label>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isBannerPending}
+            className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <i className="fa-solid fa-camera text-xs text-zinc-400" />
+            <span>{isBannerPending ? "Uploading..." : hasBanner ? "Change Cover" : "Add Cover"}</span>
+          </button>
         )}
       </div>
 
-      {/* Profile Identity and Bio */}
-      <div className="relative z-10 px-4 sm:px-6 pb-6">
+      {/* ── Banner Section (Conditional) ── */}
+      {hasBanner ? (
+        <div className="h-36 sm:h-48 md:h-56 w-full relative group/banner border-b border-zinc-850 bg-zinc-950 overflow-hidden">
+          <img
+            src={profile.bannerPicture}
+            alt="Profile Banner"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover/banner:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
 
-        {/* Avatar floats over banner; buttons sit beside it on mobile */}
-        <div className="flex items-end justify-between -mt-12 sm:-mt-16 mb-4">
-          {/* Avatar */}
-          <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-zinc-950 bg-zinc-800 overflow-hidden shadow-2xl shrink-0">
-            {user?.profilePicture ? (
-              <img src={resolveProfilePicture(user.profilePicture)} alt={user.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-zinc-700 to-zinc-800" />
-            )}
+          {isOwnProfile && (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isBannerPending}
+              className="absolute right-4 top-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-950/80 hover:bg-zinc-900 text-zinc-200 hover:text-white cursor-pointer transition-all border border-zinc-800 shadow-xl backdrop-blur-md opacity-0 group-hover/banner:opacity-100"
+            >
+              <i className="fa-solid fa-camera" />
+              {isBannerPending ? "Uploading..." : "Change Cover"}
+            </button>
+          )}
+        </div>
+      ) : (
+        /* Subtle ambient gradient bar when no custom banner exists */
+        <div className="h-14 sm:h-18 w-full bg-gradient-to-r from-emerald-950/30 via-zinc-900/60 to-zinc-950/80 relative overflow-hidden border-b border-zinc-900">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(16,185,129,0.12),transparent_70%)]" />
+        </div>
+      )}
+
+      {/* ── Profile Identity Section ── */}
+      <div className={`relative z-10 px-5 sm:px-8 pb-7 ${hasBanner ? "-mt-14 sm:-mt-18" : "-mt-8 sm:-mt-10"}`}>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          {/* Avatar + Main Identity */}
+          <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
+            {/* Avatar with Glow Ring */}
+            <div className="relative group shrink-0 w-24 h-24 sm:w-32 sm:h-32">
+              <div className="w-full h-full rounded-3xl ring-4 ring-zinc-950 bg-zinc-900 overflow-hidden shadow-2xl relative border border-zinc-800/80">
+                {user?.profilePicture ? (
+                  <img
+                    src={resolveProfilePicture(user.profilePicture)}
+                    alt={user.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950 flex items-center justify-center">
+                    <i className="fa-solid fa-code text-2xl text-emerald-500/60" />
+                  </div>
+                )}
+              </div>
+              {/* Online / Active Indicator Dot */}
+              <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-zinc-950 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
+            </div>
+
+            {/* Names & Headline */}
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-2xl sm:text-3xl font-black text-zinc-100 tracking-tight">
+                  {user?.name}
+                </h1>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <i className="fa-solid fa-code text-[9px]" /> Dev
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm font-semibold text-zinc-400">
+                @{user?.username}
+              </p>
+
+              <p className="text-sm font-bold text-emerald-400/90 pt-0.5">
+                {profile?.headline || profile?.currentPosition || "Software Engineer & Builder"}
+              </p>
+            </div>
           </div>
 
-          {/* Action Buttons — right of avatar */}
-          <div className="flex items-center gap-2 pb-1">
+          {/* Action Buttons (Edit Profile / Follow / Message) */}
+          <div className="flex items-center gap-2.5 self-start sm:self-end shrink-0">
             {isOwnProfile ? (
               <button
                 type="button"
                 onClick={onEditClick}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white transition-all flex items-center gap-1.5 border border-zinc-700/60 shadow-sm cursor-pointer active:scale-[0.98]"
+                className="px-5 py-2.5 rounded-2xl text-xs font-bold bg-zinc-900 hover:bg-zinc-850 text-zinc-200 hover:text-white transition-all flex items-center gap-2 border border-zinc-750/70 shadow-lg hover:border-zinc-700 cursor-pointer"
               >
-                <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-                <span className="hidden sm:inline">Edit Profile</span>
-                <span className="sm:hidden">Edit</span>
+                <i className="fa-solid fa-pen-to-square text-emerald-400" />
+                <span>Edit Profile</span>
               </button>
             ) : (
               <>
@@ -106,30 +184,40 @@ export default function ProfileHeader({
                   type="button"
                   onClick={onToggleFollow}
                   disabled={isFollowPending}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-60 active:scale-[0.98] ${
-                    followStatus === "following" 
-                      ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border border-zinc-700/60 font-semibold"
+                  className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-lg cursor-pointer flex items-center gap-2 disabled:opacity-60 ${
+                    followStatus === "following"
+                      ? "bg-zinc-900 text-zinc-300 hover:bg-zinc-850 border border-zinc-750"
                       : followStatus === "follow_back"
-                      ? "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
-                      : "bg-emerald-500 text-white hover:bg-emerald-600 border border-emerald-400/30 shadow-sm"
+                      ? "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.3)] font-black"
+                      : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.25)] font-black"
                   }`}
                 >
                   {isFollowPending ? (
                     <i className="fa-solid fa-circle-notch fa-spin text-xs" />
                   ) : followStatus === "following" ? (
-                    <><i className="fa-solid fa-user-check mr-1" aria-hidden="true"></i>Following</>
+                    <>
+                      <i className="fa-solid fa-user-check" />
+                      <span>Following</span>
+                    </>
                   ) : followStatus === "follow_back" ? (
-                    <><i className="fa-solid fa-user-plus mr-1" aria-hidden="true"></i>Follow Back</>
+                    <>
+                      <i className="fa-solid fa-user-plus" />
+                      <span>Follow Back</span>
+                    </>
                   ) : (
-                    <><i className="fa-solid fa-plus mr-1" aria-hidden="true"></i>Follow</>
+                    <>
+                      <i className="fa-solid fa-plus" />
+                      <span>Follow</span>
+                    </>
                   )}
                 </button>
-                <Link 
+
+                <Link
                   href={`/messages?peer=${user?._id}`}
                   onClick={handleMessageClick}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-zinc-800 text-zinc-300 hover:text-zinc-100 hover:bg-zinc-900 transition-all flex items-center gap-1.5 shadow-md"
+                  className="px-4 py-2.5 rounded-2xl text-xs font-bold border border-zinc-800 text-zinc-300 hover:text-zinc-100 hover:bg-zinc-900 transition-all flex items-center gap-2 shadow-md"
                 >
-                  <i className="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                  <i className="fa-regular fa-comment-dots text-emerald-400" />
                   <span className="hidden sm:inline">Message</span>
                 </Link>
               </>
@@ -137,72 +225,34 @@ export default function ProfileHeader({
           </div>
         </div>
 
-        {/* Meta and Description Info */}
-        <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-zinc-100 tracking-tight">
-            {user?.name}
-          </h1>
-          <p className="text-xs text-zinc-500 font-semibold mt-0.5">@{user?.username}</p>
-          <p className="text-sm font-bold text-emerald-400 mt-1.5">{profile?.headline || "Developer"}</p>
-          
-          {/* Short Bio Block */}
-          {profile?.bio && (
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl mt-3 whitespace-pre-wrap select-text">
-              {profile.bio}
-            </p>
+        {/* Bio Block */}
+        {profile?.bio && (
+          <p className="text-sm text-zinc-300/90 leading-relaxed max-w-3xl mt-4 whitespace-pre-wrap select-text font-normal">
+            {profile.bio}
+          </p>
+        )}
+
+        {/* Location & Website Meta Chips */}
+        <div className="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-zinc-900 text-xs font-semibold text-zinc-400">
+          {profile?.location && (
+            <span className="flex items-center gap-1.5 text-zinc-400">
+              <i className="fa-solid fa-location-dot text-emerald-500/80" />
+              <span>{profile.location}</span>
+            </span>
           )}
 
-          {/* Location / Meta row */}
-          <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-zinc-500 font-semibold">
-            {profile?.location && (
-              <span className="flex items-center gap-1.5">
-                <i className="fa-solid fa-location-dot text-zinc-650" aria-hidden="true"></i> {profile.location}
-              </span>
-            )}
-            {websiteLink && (
-              <a href={websiteLink.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
-                <i className="fa-solid fa-globe text-zinc-650" aria-hidden="true"></i> Website
-              </a>
-            )}
-          </div>
-
-          {/* Stats — flex with equal spacing, no overflow */}
-          <div className="flex items-center mt-5 pt-4 border-t border-zinc-900 gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={onProjectsClick}
-              className="flex-1 text-center hover:bg-zinc-900/40 py-2.5 rounded-xl cursor-pointer transition-all outline-none border border-transparent hover:border-zinc-800/40 group"
+          {websiteLink && (
+            <a
+              href={websiteLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-zinc-400 hover:text-emerald-400 transition-colors"
             >
-              <div className="text-sm font-extrabold text-zinc-100 group-hover:text-emerald-400 transition-colors">{posts?.length || 0}</div>
-              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-350 transition-colors mt-0.5">Projects</div>
-            </button>
-            <div className="w-px h-8 bg-zinc-850 self-center" />
-            <div className="flex-1 text-center py-2.5 rounded-xl transition-all outline-none border border-transparent group">
-              <div className="text-sm font-extrabold text-amber-400 flex items-center justify-center gap-1">
-                <i className="fa-solid fa-star text-xs text-amber-400" />
-                {profile?.totalScore || 0}
-              </div>
-              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-500 mt-0.5">Total Points</div>
-            </div>
-            <div className="w-px h-8 bg-zinc-850 self-center" />
-            <button
-              type="button"
-              onClick={onFollowersClick}
-              className="flex-1 text-center hover:bg-zinc-900/40 py-2.5 rounded-xl cursor-pointer transition-all outline-none border border-transparent hover:border-zinc-800/40 group"
-            >
-              <div className="text-sm font-extrabold text-zinc-100 group-hover:text-emerald-400 transition-colors">{profile?.followersCount || 0}</div>
-              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-350 transition-colors mt-0.5">Followers</div>
-            </button>
-            <div className="w-px h-8 bg-zinc-850 self-center" />
-            <button
-              type="button"
-              onClick={onFollowingClick}
-              className="flex-1 text-center hover:bg-zinc-900/40 py-2.5 rounded-xl cursor-pointer transition-all outline-none border border-transparent hover:border-zinc-800/40 group"
-            >
-              <div className="text-sm font-extrabold text-zinc-100 group-hover:text-emerald-400 transition-colors">{profile?.followingCount || 0}</div>
-              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-350 transition-colors mt-0.5">Following</div>
-            </button>
-          </div>
+              <i className="fa-solid fa-globe text-emerald-500/80" />
+              <span>Website</span>
+              <i className="fa-solid fa-arrow-up-right-from-square text-[9px] text-zinc-400" />
+            </a>
+          )}
         </div>
       </div>
     </div>

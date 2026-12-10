@@ -100,10 +100,6 @@ export const getConversationMessages = asyncHandler(async (req, res) => {
   const page = Math.max(1, Number(req.query.page || 1));
   const limit = Math.min(100, Math.max(1, Number(req.query.limit || 40)));
 
-  if (!mongoose.Types.ObjectId.isValid(peerId)) {
-    return res.status(400).json({ message: "Invalid user id" });
-  }
-
   const peerExists = await User.exists({ _id: peerId });
   if (!peerExists) return res.status(404).json({ message: "User not found" });
 
@@ -134,13 +130,6 @@ export const sendMessage = asyncHandler(async (req, res) => {
   const peerId = String(req.params.peerId);
   const body = String(req.body?.body || "").trim();
 
-  if (!mongoose.Types.ObjectId.isValid(peerId)) {
-    return res.status(400).json({ message: "Invalid user id" });
-  }
-  if (!body) return res.status(400).json({ message: "Message body is required" });
-  if (body.length > 2000) {
-    return res.status(400).json({ message: "Message body cannot exceed 2000 characters" });
-  }
   if (myId === peerId) {
     return res.status(400).json({ message: "Cannot send message to self" });
   }
@@ -183,10 +172,6 @@ export const sendMessage = asyncHandler(async (req, res) => {
 export const deleteMessage = asyncHandler(async (req, res) => {
   const myId = String(req.user._id);
   const { messageId } = req.params;
-
-  if (!mongoose.Types.ObjectId.isValid(messageId)) {
-    return res.status(400).json({ message: "Invalid message id" });
-  }
 
   const message = await Message.findById(messageId);
   if (!message) {
